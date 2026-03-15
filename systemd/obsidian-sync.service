@@ -1,0 +1,17 @@
+[Unit]
+Description=Obsidian Headless Sync (continuous)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mohameddiomande
+ExecStart=/usr/bin/ob sync --path /home/mohameddiomande/obsidian-vault --continuous
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=obsidian-sync
+
+[Install]
+WantedBy=multi-user.target
